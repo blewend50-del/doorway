@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Doorway</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <img src="../icons/icon48.png" alt="" width="28" height="28">
+    <div>
+      <h1>Doorway</h1>
+      <p class="muted">Make an entrance on video calls</p>
+    </div>
+    <label class="switch" title="Turn Doorway on or off">
+      <input type="checkbox" id="enabled">
+      <span></span>
+    </label>
+  </header>
+
+  <section class="status" id="status">
+    <div id="statusText" class="muted">Open a Google Meet, Zoom (web), Teams or Whereby call.</div>
+    <div class="row" id="callButtons" hidden>
+      <button id="enterBtn" class="primary">Make my entrance</button>
+      <button id="leaveBtn" class="ghost">Step out</button>
+    </div>
+  </section>
+
+  <section>
+    <label>Name on the wall
+      <input type="text" id="name" maxlength="40" placeholder="e.g. Sam">
+    </label>
+    <label>Line under your name
+      <input type="text" id="tagline" maxlength="40" placeholder="is at the door">
+    </label>
+    <div class="grid">
+      <label>Countdown
+        <select id="countdown">
+          <option value="0">None</option>
+          <option value="3">3 seconds</option>
+          <option value="5">5 seconds</option>
+          <option value="10">10 seconds</option>
+        </select>
+      </label>
+      <label>Wall
+        <select id="wall">
+          <option value="warm">Warm</option>
+          <option value="slate">Slate</option>
+          <option value="dark">Dark</option>
+        </select>
+      </label>
+    </div>
+    <div class="label">Door</div>
+    <div class="swatches" id="doorStyle"></div>
+
+    <label class="check">
+      <input type="checkbox" id="muteBehindDoor">
+      <span>Mute me until the door opens <span class="muted">(Meet's mute button still works as usual)</span></span>
+    </label>
+    <label class="check">
+      <input type="checkbox" id="sound">
+      <span>Entrance sounds <span class="muted">(knock, ticks, creak; mixed into your mic)</span></span>
+    </label>
+    <label class="check">
+      <input type="checkbox" id="previewUntilJoin">
+      <span>Show my normal camera before I join <span class="muted">(set blur and backgrounds in Meet as usual; the door always stays sharp)</span></span>
+    </label>
+    <label class="check">
+      <input type="checkbox" id="showOverlay">
+      <span>Show my private control panel during calls</span>
+    </label>
+  </section>
+
+  <footer>
+    <a href="#" id="preview">Open preview studio →</a>
+    <span class="muted keys">⌥⇧E enter · ⌥⇧D step out</span>
+  </footer>
+  <script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+{
+  "name": "doorway",
+  "version": "0.2.0",
+  "private": true,
+  "description": "Make an entrance on video calls (Chrome extension).",
+  "license": "MIT",
+  "scripts": {
+    "build:vendor": "node scripts/build-vendor.mjs"
+  },
+  "devDependencies": {
+    "@mediapipe/tasks-vision": "1.3.0",
+    "esbuild": "^0.25.0"
+  }
+}

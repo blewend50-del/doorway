@@ -1,0 +1,75 @@
+{
+  "manifest_version": 3,
+  "name": "Doorway — Meeting Entrances",
+  "short_name": "Doorway",
+  "version": "0.4.0",
+  "description": "Make an entrance on video calls: a countdown, then a door opens and you step into the meeting.",
+  "permissions": [
+    "storage"
+  ],
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "background": {
+    "service_worker": "src/background.js"
+  },
+  "commands": {
+    "make-entrance": {
+      "suggested_key": {
+        "default": "Alt+Shift+E"
+      },
+      "description": "Make your entrance (start countdown; press again to skip it)"
+    },
+    "step-out": {
+      "suggested_key": {
+        "default": "Alt+Shift+D"
+      },
+      "description": "Step back behind the door"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://meet.google.com/*",
+        "https://*.zoom.us/*",
+        "https://teams.microsoft.com/*",
+        "https://teams.live.com/*",
+        "https://whereby.com/*",
+        "https://*.whereby.com/*"
+      ],
+      "js": [
+        "src/scene.js",
+        "src/sfx.js",
+        "src/inject.js"
+      ],
+      "run_at": "document_start",
+      "all_frames": true,
+      "world": "MAIN"
+    },
+    {
+      "matches": [
+        "https://meet.google.com/*",
+        "https://*.zoom.us/*",
+        "https://teams.microsoft.com/*",
+        "https://teams.live.com/*",
+        "https://whereby.com/*",
+        "https://*.whereby.com/*"
+      ],
+      "js": [
+        "src/bridge.js"
+      ],
+      "run_at": "document_start",
+      "all_frames": true
+    }
+  ]
+}

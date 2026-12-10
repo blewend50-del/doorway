@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Doorway Preview Studio</title>
+  <style>
+    :root { --bg: #f6f1e9; --fg: #231d16; --muted: #7a6f62; --card: #fff; --line: #e6ded2; --accent: #c47a26; --accent-fg: #fff; }
+    @media (prefers-color-scheme: dark) {
+      :root { --bg: #16130f; --fg: #f2ece3; --muted: #a59a8c; --card: #221e19; --line: #3a332b; --accent: #e8b04a; --accent-fg: #231a0e; }
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--fg); font: 15px/1.5 "Segoe UI", system-ui, -apple-system, sans-serif; }
+    main { max-width: 1000px; margin: 0 auto; padding: 32px 16px 48px; }
+    h1 { margin: 0 0 4px; font-size: 26px; }
+    p { margin: 0 0 18px; color: var(--muted); }
+    .stage { background: #000; border-radius: 14px; overflow: hidden; box-shadow: 0 20px 50px rgba(0,0,0,.25); }
+    canvas { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; }
+    .bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 16px; }
+    button { font: inherit; font-weight: 600; padding: 10px 16px; border-radius: 10px; border: 1px solid var(--line);
+      background: var(--card); color: var(--fg); cursor: pointer; }
+    button.primary { background: var(--accent); color: var(--accent-fg); border-color: transparent; }
+    #mode { margin-left: auto; color: var(--muted); }
+    label { display: inline-flex; gap: 6px; align-items: center; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Preview studio</h1>
+    <p>Rehearse your entrance. This is exactly what others will see in the call. Change the name, door and countdown from the toolbar popup.</p>
+    <div class="stage"><canvas id="out" width="1280" height="720"></canvas></div>
+    <div class="bar">
+      <button id="enter" class="primary">Make my entrance</button>
+      <button id="leave">Step out</button>
+      <label><input type="checkbox" id="sound"> Play sounds here</label>
+      <span id="mode">Starting camera…</span>
+    </div>
+  </main>
+  <script src="../src/scene.js"></script>
+  <script src="../src/sfx.js"></script>
+  <script src="../vendor/mediapipe.js"></script>
+  <script src="../src/appearance.js"></script>
+  <script src="preview.js"></script>
+</body>
+</html>
